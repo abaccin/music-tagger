@@ -44,7 +44,8 @@ public class TagService
             MusicBrainzReleaseId = tag.MusicBrainzReleaseId ?? string.Empty,
             MusicBrainzArtistId = tag.MusicBrainzArtistId ?? string.Empty,
             Duration = file.Properties.Duration,
-            HasEmbeddedArt = tag.Pictures.Length > 0
+            HasEmbeddedArt = tag.Pictures.Length > 0,
+            Lyrics = tag.Lyrics ?? string.Empty
         };
     }
 
@@ -68,6 +69,11 @@ public class TagService
         tag.MusicBrainzTrackId = track.MusicBrainzTrackId;
         tag.MusicBrainzReleaseId = track.MusicBrainzReleaseId;
         tag.MusicBrainzArtistId = track.MusicBrainzArtistId;
+        
+        if (!string.IsNullOrEmpty(track.Lyrics))
+        {
+            tag.Lyrics = track.Lyrics;
+        }
 
         file.Save();
     }
@@ -120,6 +126,9 @@ public class TagService
             case "comment":
                 tag.Comment = value;
                 break;
+            case "lyrics":
+                tag.Lyrics = value;
+                break;
             default:
                 throw new ArgumentException($"Unknown tag: {tagName}");
         }
@@ -164,5 +173,25 @@ public class TagService
         using var file = TagLib.File.Create(filePath);
         file.Tag.Pictures = [];
         file.Save();
+    }
+
+    public string? ReadLyrics(string filePath)
+    {
+        using var file = TagLib.File.Create(filePath);
+        var lyrics = file.Tag.Lyrics;
+        return string.IsNullOrWhiteSpace(lyrics) ? null : lyrics;
+    }
+
+    public void WriteLyrics(string filePath, string lyrics)
+    {
+        using var file = TagLib.File.Create(filePath);
+        file.Tag.Lyrics = lyrics;
+        file.Save();
+    }
+
+    public bool HasLyrics(string filePath)
+    {
+        using var file = TagLib.File.Create(filePath);
+        return !string.IsNullOrWhiteSpace(file.Tag.Lyrics);
     }
 }

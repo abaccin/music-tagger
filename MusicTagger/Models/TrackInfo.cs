@@ -20,6 +20,8 @@ public class TrackInfo
     public string MusicBrainzArtistId { get; set; } = string.Empty;
     public TimeSpan Duration { get; set; }
     public bool HasEmbeddedArt { get; set; }
+    public string Lyrics { get; set; } = string.Empty;
+    public bool HasLyrics => !string.IsNullOrWhiteSpace(Lyrics);
 
     public string GetFormattedFileName()
     {

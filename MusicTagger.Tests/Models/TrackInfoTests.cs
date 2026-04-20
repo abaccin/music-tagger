@@ -78,5 +78,31 @@ public class TrackInfoTests
         track.TrackNumber.Should().Be(0);
         track.Year.Should().Be(0);
         track.HasEmbeddedArt.Should().BeFalse();
+        track.Lyrics.Should().BeEmpty();
+        track.HasLyrics.Should().BeFalse();
+    }
+
+    [Fact]
+    public void HasLyrics_WhenLyricsEmpty_ReturnsFalse()
+    {
+        var track = new TrackInfo { Lyrics = "" };
+        
+        track.HasLyrics.Should().BeFalse();
+    }
+
+    [Fact]
+    public void HasLyrics_WhenLyricsWhitespace_ReturnsFalse()
+    {
+        var track = new TrackInfo { Lyrics = "   " };
+        
+        track.HasLyrics.Should().BeFalse();
+    }
+
+    [Fact]
+    public void HasLyrics_WhenLyricsPresent_ReturnsTrue()
+    {
+        var track = new TrackInfo { Lyrics = "These are the lyrics" };
+        
+        track.HasLyrics.Should().BeTrue();
     }
 }

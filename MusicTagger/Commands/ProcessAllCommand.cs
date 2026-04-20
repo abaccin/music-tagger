@@ -12,6 +12,7 @@ public static class ProcessAllCommand
         var artistOption = new Option<string?>("--artist") { Description = "Artist name hint for matching" };
         var dryRunOption = new Option<bool>("--dry-run") { Description = "Preview changes without making them", DefaultValueFactory = _ => false };
         var skipAutotagOption = new Option<bool>("--skip-autotag") { Description = "Skip auto-tagging", DefaultValueFactory = _ => false };
+        var skipLyricsOption = new Option<bool>("--skip-lyrics") { Description = "Skip lyrics fetching", DefaultValueFactory = _ => false };
         var noReportOption = new Option<bool>("--no-report") { Description = "Skip HTML report generation", DefaultValueFactory = _ => false };
 
         var command = new Command("process-all", "Run full processing: cleanup, autotag, download-art, rename-tracks, rename-folder");
@@ -19,6 +20,7 @@ public static class ProcessAllCommand
         command.Options.Add(artistOption);
         command.Options.Add(dryRunOption);
         command.Options.Add(skipAutotagOption);
+        command.Options.Add(skipLyricsOption);
         command.Options.Add(noReportOption);
 
         command.SetAction(async parseResult =>
@@ -27,6 +29,7 @@ public static class ProcessAllCommand
             var artist = parseResult.GetValue(artistOption);
             var dryRun = parseResult.GetValue(dryRunOption);
             var skipAutotag = parseResult.GetValue(skipAutotagOption);
+            var skipLyrics = parseResult.GetValue(skipLyricsOption);
             var noReport = parseResult.GetValue(noReportOption);
 
             var fullPath = Path.GetFullPath(path);
@@ -72,7 +75,7 @@ public static class ProcessAllCommand
 
                 try
                 {
-                    await ProcessSingleAlbum(albumFolder, artist, dryRun, skipAutotag, report);
+                    await ProcessSingleAlbum(albumFolder, artist, dryRun, skipAutotag, skipLyrics, report);
                     successCount++;
                 }
                 catch (Exception ex)
@@ -98,7 +101,7 @@ public static class ProcessAllCommand
         return command;
     }
 
-    private static async Task ProcessSingleAlbum(string albumPath, string? artist, bool dryRun, bool skipAutotag, ReportGenerator report)
+    private static async Task ProcessSingleAlbum(string albumPath, string? artist, bool dryRun, bool skipAutotag, bool skipLyrics, ReportGenerator report)
     {
         var tagService = new TagService();
         var cleanupService = new CleanupService();
@@ -516,16 +519,84 @@ public static class ProcessAllCommand
             ConsoleUI.WriteInfo("[DRY RUN] Would download/embed cover art");
         }
 
-        // Step 4: Rename Tracks
-        ConsoleUI.WriteStep(4, "Rename tracks to 'NN Title.ext'");
+        // Step 4: Fetch Lyrics (if not skipped)
+        if (!skipLyrics)
+        {
+            ConsoleUI.WriteStep(4, "Fetch lyrics");
+            
+            if (!dryRun)
+            {
+                files = tagService.GetAudioFiles(albumPath, recursive: isMultiDisc).ToList();
+                
+                if (files.Count > 0)
+                {
+                    using var lyricsService = new LyricsService();
+                    var lyricsFound = 0;
+                    var lyricsSkipped = 0;
+                    var lyricsNotFound = 0;
+                    
+                    foreach (var file in files)
+                    {
+                        var track = tagService.ReadTags(file);
+                        
+                        // Skip if already has lyrics
+                        if (track.HasLyrics)
+                        {
+                            lyricsSkipped++;
+                            continue;
+                        }
+                        
+                        if (string.IsNullOrEmpty(track.Title) || string.IsNullOrEmpty(track.Artist))
+                        {
+                            lyricsNotFound++;
+                            continue;
+                        }
+                        
+                        var durationSeconds = track.Duration.TotalSeconds > 0 ? (int?)track.Duration.TotalSeconds : null;
+                        var result = await lyricsService.FetchLyricsAsync(track.Artist, track.Title, track.Album, durationSeconds);
+                        
+                        if (result != null && !result.IsInstrumental && !string.IsNullOrEmpty(result.Lyrics))
+                        {
+                            tagService.WriteLyrics(file, result.Lyrics);
+                            lyricsFound++;
+                        }
+                        else
+                        {
+                            lyricsNotFound++;
+                        }
+                    }
+                    
+                    if (lyricsFound > 0 || lyricsSkipped > 0)
+                    {
+                        var msg = $"Lyrics: {lyricsFound} found";
+                        if (lyricsSkipped > 0) msg += $", {lyricsSkipped} already had lyrics";
+                        if (lyricsNotFound > 0) msg += $", {lyricsNotFound} not found";
+                        ConsoleUI.WriteSuccess(msg);
+                        report.LogOperation("Lyrics", msg, OperationStatus.Success);
+                    }
+                    else
+                    {
+                        ConsoleUI.WriteInfo($"Lyrics: {lyricsNotFound} tracks - no lyrics found");
+                        report.LogOperation("Lyrics", "No lyrics found", OperationStatus.Info);
+                    }
+                }
+            }
+            else
+            {
+                ConsoleUI.WriteInfo("[DRY RUN] Would fetch and embed lyrics");
+            }
+        }
+
+        // Step 5: Rename Tracks
+        ConsoleUI.WriteStep(5, "Rename tracks to 'NN Title.ext'");
         fileOrganizer.RenameTracksInFolder(albumPath, recursive: isMultiDisc, dryRun);
         if (!dryRun)
         {
             report.LogOperation("Rename Tracks", "Renamed tracks to 'NN Title.ext' format", OperationStatus.Success);
         }
 
-        // Step 5: Rename Folder
-        ConsoleUI.WriteStep(5, "Rename folder to 'YYYY AlbumName'");
+        // Step 6: Rename Folder
+        ConsoleUI.WriteStep(6, "Rename folder to 'YYYY AlbumName'");
         fileOrganizer.RenameAlbumFolder(albumPath, recursive: isMultiDisc, dryRun);
         if (!dryRun)
         {

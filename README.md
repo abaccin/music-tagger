@@ -62,7 +62,7 @@ MusicTagger set-tag <path> --tag <name> --value <value> [options]
 | `--value <value>` | Value to set (required) |
 | `--recursive` | Process subfolders |
 
-**Supported tags:** title, artist, albumartist, album, track, trackcount, disc, disccount, year, genre, composer, comment
+**Supported tags:** title, artist, albumartist, album, track, trackcount, disc, disccount, year, genre, composer, comment, lyrics
 
 **Example:**
 ```bash
@@ -242,6 +242,30 @@ MusicTagger normalize "C:\Music\Album"
 
 ---
 
+### fetch-lyrics
+
+Fetch and embed lyrics from online sources (LRCLIB, Musixmatch).
+
+```bash
+MusicTagger fetch-lyrics <path> [options]
+```
+
+| Option | Description |
+|--------|-------------|
+| `--force` | Overwrite existing lyrics (default: skip files with lyrics) |
+| `--dry-run` | Preview what would be fetched without writing |
+
+**Sources:** Tries LRCLIB first (free, no API key), falls back to Musixmatch (requires `MUSIXMATCH_API_KEY` env var)
+
+**Example:**
+```bash
+MusicTagger fetch-lyrics "C:\Music\Album" --dry-run
+MusicTagger fetch-lyrics "C:\Music\Album"
+MusicTagger fetch-lyrics "C:\Music\Album" --force
+```
+
+---
+
 ## Typical Workflow
 
 ```bash
@@ -255,11 +279,14 @@ MusicTagger autotag "C:\Music\Artist\Album"
 # 3. Download cover art from Cover Art Archive
 MusicTagger download-art "C:\Music\Artist\Album"
 
-# 4. Rename tracks to standard format
+# 4. Fetch lyrics
+MusicTagger fetch-lyrics "C:\Music\Artist\Album"
+
+# 5. Rename tracks to standard format
 MusicTagger rename-tracks "C:\Music\Artist\Album" --dry-run
 MusicTagger rename-tracks "C:\Music\Artist\Album"
 
-# 5. Rename album folder
+# 6. Rename album folder
 MusicTagger rename-folder "C:\Music\Artist\Album" --dry-run
 MusicTagger rename-folder "C:\Music\Artist\Album"
 ```
@@ -280,12 +307,13 @@ MusicTagger rename-folder "C:\Music\Artist\Album"
 dotnet test
 ```
 
-The test suite includes 140+ unit tests covering:
+The test suite includes 180+ unit tests covering:
 - Model classes (TrackInfo, AlbumInfo)
-- TagService (file detection, audio file enumeration)
+- TagService (file detection, audio file enumeration, lyrics read/write)
 - CleanupService (junk file/folder detection and removal)
 - FileOrganizer (flatten, normalize operations)
 - CoverArtService (image validation, local art detection)
+- LyricsService, LrclibService, MusixmatchService
 - MusicBrainzService and CoverArtArchiveService
 - DiscogsService and DiscogsArtService
 - FreeDbService (offline FreeDB database)
@@ -310,3 +338,17 @@ The `process-all` command tries these sources in order:
 5. **Local files** (folder.jpg, cover.jpg, album.jpg)
 
 All images are validated for minimum 500x500 size and resized to 500px max dimension.
+
+## Lyrics Sources
+
+The `fetch-lyrics` and `process-all` commands try these sources in order:
+
+1. **LRCLIB** (primary - free, no API key required, returns full lyrics)
+2. **Musixmatch** (requires `MUSIXMATCH_API_KEY` environment variable)
+
+To enable Musixmatch:
+```bash
+set MUSIXMATCH_API_KEY=your_api_key_here
+```
+
+Note: Musixmatch free tier returns partial lyrics (30%). Full lyrics require a commercial license.

@@ -13,6 +13,7 @@ rootCommand.Subcommands.Add(RenameFoldersCommand.Create());
 rootCommand.Subcommands.Add(FlattenCommand.Create());
 rootCommand.Subcommands.Add(NormalizeCommand.Create());
 rootCommand.Subcommands.Add(ProcessAllCommand.Create());
+rootCommand.Subcommands.Add(FetchLyricsCommand.Create());
 
 var parseResult = rootCommand.Parse(args);
 return await parseResult.InvokeAsync();
