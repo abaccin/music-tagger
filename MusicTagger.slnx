@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MusicTagger.Tests/MusicTagger.Tests.csproj" />
+  <Project Path="MusicTagger/MusicTagger.csproj" />
+</Solution>

@@ -1,0 +1,291 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\services\\cleanupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\services\\cleanupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\services\\folderdetector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\services\\folderdetector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\services\\discogsartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\services\\discogsartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\commands\\downloadartcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\commands\\downloadartcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\services\\musicbrainzservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\services\\musicbrainzservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\services\\discogsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\services\\discogsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\commands\\processallcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\commands\\processallcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\services\\itunesartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\services\\itunesartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\commands\\embedartcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\commands\\embedartcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\commands\\autotagcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\commands\\autotagcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED861DCF-828A-5A19-13D3-36D5D78F2E59}|MusicTagger.Tests\\MusicTagger.Tests.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger.tests\\services\\cleanupservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED861DCF-828A-5A19-13D3-36D5D78F2E59}|MusicTagger.Tests\\MusicTagger.Tests.csproj|solutionrelative:musictagger.tests\\services\\cleanupservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\commands\\cleanupcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\commands\\cleanupcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger\\services\\fileorganizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{58CA25B4-7775-DC53-BAB0-DFC8A57E013B}|MusicTagger\\MusicTagger.csproj|solutionrelative:musictagger\\services\\fileorganizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED861DCF-828A-5A19-13D3-36D5D78F2E59}|MusicTagger.Tests\\MusicTagger.Tests.csproj|c:\\users\\bacci_ao2c58i\\source\\repos\\musictagger\\musictagger.tests\\services\\coverartarchiveservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED861DCF-828A-5A19-13D3-36D5D78F2E59}|MusicTagger.Tests\\MusicTagger.Tests.csproj|solutionrelative:musictagger.tests\\services\\coverartarchiveservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CleanupService.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\CleanupService.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Services\\CleanupService.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\CleanupService.cs",
+              "RelativeToolTip": "MusicTagger\\Services\\CleanupService.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAADgvxQAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T21:52:17.766Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FolderDetector.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\FolderDetector.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Services\\FolderDetector.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\FolderDetector.cs",
+              "RelativeToolTip": "MusicTagger\\Services\\FolderDetector.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAADgvyMAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T07:25:48.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "MusicTagger\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Properties\\launchSettings.json",
+              "RelativeToolTip": "MusicTagger\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABrAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-07T17:01:29.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DiscogsArtService.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\DiscogsArtService.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Services\\DiscogsArtService.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\DiscogsArtService.cs",
+              "RelativeToolTip": "MusicTagger\\Services\\DiscogsArtService.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAhwKwAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T16:44:06.97Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DownloadArtCommand.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\DownloadArtCommand.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Commands\\DownloadArtCommand.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\DownloadArtCommand.cs",
+              "RelativeToolTip": "MusicTagger\\Commands\\DownloadArtCommand.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAADgvzYAAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T23:20:42.307Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ITunesArtService.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\ITunesArtService.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Services\\ITunesArtService.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\ITunesArtService.cs",
+              "RelativeToolTip": "MusicTagger\\Services\\ITunesArtService.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAwAwAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T23:17:32.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "EmbedArtCommand.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\EmbedArtCommand.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Commands\\EmbedArtCommand.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\EmbedArtCommand.cs",
+              "RelativeToolTip": "MusicTagger\\Commands\\EmbedArtCommand.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T23:17:22.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MusicBrainzService.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\MusicBrainzService.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Services\\MusicBrainzService.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\MusicBrainzService.cs",
+              "RelativeToolTip": "MusicTagger\\Services\\MusicBrainzService.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAEwBcAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T21:52:31.168Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DiscogsService.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\DiscogsService.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Services\\DiscogsService.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\DiscogsService.cs",
+              "RelativeToolTip": "MusicTagger\\Services\\DiscogsService.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAgwFcAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T22:45:21.857Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "CoverArtArchiveServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger.Tests\\Services\\CoverArtArchiveServiceTests.cs",
+              "RelativeDocumentMoniker": "MusicTagger.Tests\\Services\\CoverArtArchiveServiceTests.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger.Tests\\Services\\CoverArtArchiveServiceTests.cs",
+              "RelativeToolTip": "MusicTagger.Tests\\Services\\CoverArtArchiveServiceTests.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T23:21:34.537Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProcessAllCommand.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\ProcessAllCommand.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Commands\\ProcessAllCommand.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\ProcessAllCommand.cs",
+              "RelativeToolTip": "MusicTagger\\Commands\\ProcessAllCommand.cs",
+              "ViewState": "AgIAAIsBAAAAAAAAAAApwBkAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T22:05:23.632Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CleanupServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger.Tests\\Services\\CleanupServiceTests.cs",
+              "RelativeDocumentMoniker": "MusicTagger.Tests\\Services\\CleanupServiceTests.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger.Tests\\Services\\CleanupServiceTests.cs",
+              "RelativeToolTip": "MusicTagger.Tests\\Services\\CleanupServiceTests.cs",
+              "ViewState": "AgIAALoAAAAAAAAAAAAswAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T21:37:43.353Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CleanupCommand.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\CleanupCommand.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Commands\\CleanupCommand.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\CleanupCommand.cs",
+              "RelativeToolTip": "MusicTagger\\Commands\\CleanupCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T21:56:50.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AutoTagCommand.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\AutoTagCommand.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Commands\\AutoTagCommand.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Commands\\AutoTagCommand.cs",
+              "RelativeToolTip": "MusicTagger\\Commands\\AutoTagCommand.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAQwE8AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T21:56:40.901Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Program.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Program.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Program.cs",
+              "RelativeToolTip": "MusicTagger\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T21:52:06.694Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "FileOrganizer.cs",
+              "DocumentMoniker": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\FileOrganizer.cs",
+              "RelativeDocumentMoniker": "MusicTagger\\Services\\FileOrganizer.cs",
+              "ToolTip": "C:\\Users\\bacci_ao2c58i\\source\\repos\\MusicTagger\\MusicTagger\\Services\\FileOrganizer.cs",
+              "RelativeToolTip": "MusicTagger\\Services\\FileOrganizer.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAMBUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T22:05:38.301Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

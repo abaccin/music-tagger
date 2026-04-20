@@ -1,0 +1,209 @@
+﻿using System.CommandLine;
+using MusicTagger.Services;
+
+namespace MusicTagger.Commands;
+
+public static class ProcessAllCommand
+{
+    public static Command Create()
+    {
+        var pathArg = new Argument<string>("path") { Description = "Path to album folder" };
+        var artistOption = new Option<string?>("--artist") { Description = "Artist name hint for MusicBrainz matching" };
+        var recursiveOption = new Option<bool>("--recursive") { Description = "Process subfolders recursively", DefaultValueFactory = _ => false };
+        var dryRunOption = new Option<bool>("--dry-run") { Description = "Preview changes without making them", DefaultValueFactory = _ => false };
+        var skipAutotagOption = new Option<bool>("--skip-autotag") { Description = "Skip MusicBrainz auto-tagging", DefaultValueFactory = _ => false };
+
+        var command = new Command("process-all", "Run full processing: cleanup, autotag, download-art, rename-tracks, rename-folder");
+        command.Arguments.Add(pathArg);
+        command.Options.Add(artistOption);
+        command.Options.Add(recursiveOption);
+        command.Options.Add(dryRunOption);
+        command.Options.Add(skipAutotagOption);
+
+        command.SetAction(async parseResult =>
+        {
+            var path = parseResult.GetValue(pathArg)!;
+            var artist = parseResult.GetValue(artistOption);
+            var recursive = parseResult.GetValue(recursiveOption);
+            var dryRun = parseResult.GetValue(dryRunOption);
+            var skipAutotag = parseResult.GetValue(skipAutotagOption);
+
+            var fullPath = Path.GetFullPath(path);
+
+            if (!Directory.Exists(fullPath))
+            {
+                Console.WriteLine($"Folder not found: {path}");
+                return 1;
+            }
+
+            if (dryRun)
+            {
+                Console.WriteLine("╔══════════════════════════════════════════╗");
+                Console.WriteLine("║  DRY RUN - No changes will be made       ║");
+                Console.WriteLine("╚══════════════════════════════════════════╝\n");
+            }
+
+            var tagService = new TagService();
+            var cleanupService = new CleanupService();
+            var coverArtService = new CoverArtService(tagService);
+            var fileOrganizer = new FileOrganizer(tagService);
+
+            // Step 1: Cleanup
+            Console.WriteLine("═══════════════════════════════════════════");
+            Console.WriteLine("  STEP 1: Cleanup junk files/folders");
+            Console.WriteLine("═══════════════════════════════════════════");
+            cleanupService.CleanupFolder(fullPath, recursive, dryRun);
+            Console.WriteLine();
+
+            // Step 2: AutoTag (if not skipped)
+            if (!skipAutotag)
+            {
+                Console.WriteLine("═══════════════════════════════════════════");
+                Console.WriteLine("  STEP 2: Auto-tag using MusicBrainz");
+                Console.WriteLine("═══════════════════════════════════════════");
+
+                var files = tagService.GetAudioFiles(fullPath, recursive).ToList();
+                if (files.Count == 0)
+                {
+                    Console.WriteLine("No audio files found, skipping autotag");
+                }
+                else if (!dryRun)
+                {
+                    var firstTrack = tagService.ReadTags(files[0]);
+                    var albumName = !string.IsNullOrEmpty(firstTrack.Album) ? firstTrack.Album : Path.GetFileName(fullPath);
+                    var artistName = artist ?? firstTrack.AlbumArtist ?? firstTrack.Artist;
+
+                    Console.WriteLine($"Searching MusicBrainz for: \"{albumName}\" by \"{artistName}\"");
+
+                    using var mbService = new MusicBrainzService();
+                    var results = await mbService.SearchReleaseAsync(albumName, artistName);
+
+                    if (results.Count > 0)
+                    {
+                        var bestMatch = results[0].Item;
+                        Console.WriteLine($"Auto-selecting: {bestMatch.Title} (Score: {results[0].Score}%)");
+
+                        var release = await mbService.GetReleaseAsync(bestMatch.Id);
+                        if (release != null)
+                        {
+                            var album = mbService.MapReleaseToAlbum(release, fullPath);
+                            var sortedFiles = files.OrderBy(f => f).ToList();
+
+                            for (var i = 0; i < sortedFiles.Count; i++)
+                            {
+                                var file = sortedFiles[i];
+                                var trackNum = (uint)(i + 1);
+                                var track = tagService.ReadTags(file);
+                                track.Album = album.Name;
+                                track.AlbumArtist = album.Artist;
+                                track.Year = album.Year;
+                                track.TrackNumber = trackNum;
+                                track.TrackCount = (uint)sortedFiles.Count;
+                                track.MusicBrainzReleaseId = album.MusicBrainzReleaseId;
+                                tagService.WriteTags(track);
+                                Console.WriteLine($"  Tagged: {trackNum:D2}. {track.Title}");
+                            }
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("No matches found on MusicBrainz");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("  [DRY RUN] Would search MusicBrainz and apply tags");
+                }
+                Console.WriteLine();
+            }
+
+            // Step 3: Download Art
+            Console.WriteLine("═══════════════════════════════════════════");
+            Console.WriteLine("  STEP 3: Download/embed cover art");
+            Console.WriteLine("═══════════════════════════════════════════");
+
+            if (!dryRun)
+            {
+                var files = tagService.GetAudioFiles(fullPath, recursive).ToList();
+                if (files.Count > 0)
+                {
+                    var firstTrack = tagService.ReadTags(files[0]);
+                    var releaseIdStr = firstTrack.MusicBrainzReleaseId;
+
+                    if (!string.IsNullOrEmpty(releaseIdStr) && Guid.TryParse(releaseIdStr, out var releaseId))
+                    {
+                        Console.WriteLine($"Fetching cover art for release: {releaseId}");
+                        using var caaService = new CoverArtArchiveService();
+                        var result = await caaService.GetFrontCoverAsync(releaseId);
+
+                        if (result == null)
+                        {
+                            var frontData = await caaService.FetchFrontAsync(releaseId);
+                            if (frontData != null)
+                                result = (frontData, "image/jpeg");
+                        }
+
+                        if (result != null)
+                        {
+                            var (imageData, mimeType) = result.Value;
+                            if (coverArtService.ValidateImageSize(imageData, out var w, out var h))
+                            {
+                                coverArtService.ProcessCoverArt(fullPath, imageData, mimeType);
+                                Console.WriteLine($"  Downloaded and embedded cover art ({w}x{h})");
+                            }
+                            else
+                            {
+                                Console.WriteLine($"  Warning: Image {w}x{h} below minimum 1000x1000");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("  No cover art found on Cover Art Archive");
+                        }
+                    }
+                    else
+                    {
+                        // Try local art
+                        var localArt = coverArtService.FindLocalCoverArt(fullPath);
+                        if (localArt != null)
+                        {
+                            coverArtService.ProcessCoverArt(fullPath, localArt.Value.data, localArt.Value.mimeType);
+                            Console.WriteLine("  Embedded local cover art");
+                        }
+                        else
+                        {
+                            Console.WriteLine("  No MusicBrainz ID and no local art found");
+                        }
+                    }
+                }
+            }
+            else
+            {
+                Console.WriteLine("  [DRY RUN] Would download/embed cover art");
+            }
+            Console.WriteLine();
+
+            // Step 4: Rename Tracks
+            Console.WriteLine("═══════════════════════════════════════════");
+            Console.WriteLine("  STEP 4: Rename tracks to 'NN Title.ext'");
+            Console.WriteLine("═══════════════════════════════════════════");
+            fileOrganizer.RenameTracksInFolder(fullPath, recursive, dryRun);
+            Console.WriteLine();
+
+            // Step 5: Rename Folder
+            Console.WriteLine("═══════════════════════════════════════════");
+            Console.WriteLine("  STEP 5: Rename folder to 'YYYY AlbumName'");
+            Console.WriteLine("═══════════════════════════════════════════");
+            fileOrganizer.RenameAlbumFolder(fullPath, dryRun);
+            Console.WriteLine();
+
+            Console.WriteLine("═══════════════════════════════════════════");
+            Console.WriteLine("  COMPLETE!");
+            Console.WriteLine("═══════════════════════════════════════════");
+
+            return 0;
+        });
+
+        return command;
+    }
+}
