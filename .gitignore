@@ -10,6 +10,9 @@ x86/
 [Bb]uild[Ll]og.*
 [Tt]est[Rr]esult*/
 *.trx
+coverage*.xml
+coverage*.json
+coverage*.info
 
 # Visual Studio / .NET tooling
 .vs/

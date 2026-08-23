@@ -1,6 +1,8 @@
+using System.Text.RegularExpressions;
+
 namespace MusicTagger.Models;
 
-public class TrackInfo
+public partial class TrackInfo
 {
     public string FilePath { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
@@ -25,11 +27,22 @@ public class TrackInfo
 
     public string GetFormattedFileName()
     {
-        var safeTitle = SanitizeFileName(Title);
+        var cleanTitle = StripLeadingTrackNumber(Title);
+        var safeTitle = SanitizeFileName(cleanTitle);
         var trackNum = TrackNumber.ToString("D2");
         var extension = Path.GetExtension(FilePath);
         return $"{trackNum} {safeTitle}{extension}";
     }
+
+    private static string StripLeadingTrackNumber(string title)
+    {
+        // Remove leading patterns like "01 - ", "01. ", "01 ", "1 - ", "01-", "1.", etc.
+        var stripped = LeadingTrackNumberRegex().Replace(title, "");
+        return stripped.Trim();
+    }
+
+    [GeneratedRegex(@"^\d{1,2}\s*[-.\)]?\s*")]
+    private static partial Regex LeadingTrackNumberRegex();
 
     private static string SanitizeFileName(string fileName)
     {

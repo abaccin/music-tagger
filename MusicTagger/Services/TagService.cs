@@ -1,5 +1,6 @@
 using MusicTagger.Models;
 using TagLib;
+using TagLib.Id3v2;
 
 namespace MusicTagger.Services;
 
@@ -25,6 +26,9 @@ public class TagService
         using var file = TagLib.File.Create(filePath);
         var tag = file.Tag;
 
+        // Read lyrics from USLT frame for MP3 files
+        var lyrics = ReadUsltLyrics(file) ?? tag.Lyrics ?? string.Empty;
+
         return new TrackInfo
         {
             FilePath = filePath,
@@ -45,7 +49,7 @@ public class TagService
             MusicBrainzArtistId = tag.MusicBrainzArtistId ?? string.Empty,
             Duration = file.Properties.Duration,
             HasEmbeddedArt = tag.Pictures.Length > 0,
-            Lyrics = tag.Lyrics ?? string.Empty
+            Lyrics = lyrics
         };
     }
 
@@ -55,8 +59,8 @@ public class TagService
         var tag = file.Tag;
 
         tag.Title = track.Title;
-        tag.Performers = [track.Artist];
-        tag.AlbumArtists = [track.AlbumArtist];
+        tag.Performers = string.IsNullOrEmpty(track.Artist) ? [] : [track.Artist];
+        tag.AlbumArtists = string.IsNullOrEmpty(track.AlbumArtist) ? [] : [track.AlbumArtist];
         tag.Album = track.Album;
         tag.Track = track.TrackNumber;
         tag.TrackCount = track.TrackCount;
@@ -65,14 +69,14 @@ public class TagService
         tag.Year = track.Year;
         tag.Genres = string.IsNullOrEmpty(track.Genre) ? [] : [track.Genre];
         tag.Composers = string.IsNullOrEmpty(track.Composer) ? [] : [track.Composer];
-        tag.Comment = track.Comment;
+        tag.Comment = "HPEvangelist";
         tag.MusicBrainzTrackId = track.MusicBrainzTrackId;
         tag.MusicBrainzReleaseId = track.MusicBrainzReleaseId;
         tag.MusicBrainzArtistId = track.MusicBrainzArtistId;
         
         if (!string.IsNullOrEmpty(track.Lyrics))
         {
-            tag.Lyrics = track.Lyrics;
+            WriteUsltLyrics(file, track.Lyrics);
         }
 
         file.Save();
@@ -124,10 +128,10 @@ public class TagService
                 tag.Composers = [value];
                 break;
             case "comment":
-                tag.Comment = value;
+                tag.Comment = "HPEvangelist";
                 break;
             case "lyrics":
-                tag.Lyrics = value;
+                WriteUsltLyrics(file, value);
                 break;
             default:
                 throw new ArgumentException($"Unknown tag: {tagName}");
@@ -178,20 +182,59 @@ public class TagService
     public string? ReadLyrics(string filePath)
     {
         using var file = TagLib.File.Create(filePath);
-        var lyrics = file.Tag.Lyrics;
+        var lyrics = ReadUsltLyrics(file) ?? file.Tag.Lyrics;
         return string.IsNullOrWhiteSpace(lyrics) ? null : lyrics;
     }
 
     public void WriteLyrics(string filePath, string lyrics)
     {
         using var file = TagLib.File.Create(filePath);
-        file.Tag.Lyrics = lyrics;
+        WriteUsltLyrics(file, lyrics);
         file.Save();
     }
 
     public bool HasLyrics(string filePath)
     {
         using var file = TagLib.File.Create(filePath);
-        return !string.IsNullOrWhiteSpace(file.Tag.Lyrics);
+        var lyrics = ReadUsltLyrics(file) ?? file.Tag.Lyrics;
+        return !string.IsNullOrWhiteSpace(lyrics);
+    }
+
+    private static string? ReadUsltLyrics(TagLib.File file)
+    {
+        // Only read USLT from MP3 files (ID3v2)
+        if (file.MimeType != "taglib/mp3")
+            return null;
+            
+        if (file.GetTag(TagTypes.Id3v2) is not TagLib.Id3v2.Tag id3v2Tag)
+            return null;
+
+        var usltFrame = id3v2Tag.GetFrames<UnsynchronisedLyricsFrame>().FirstOrDefault();
+        return usltFrame?.Text;
+    }
+
+    private static void WriteUsltLyrics(TagLib.File file, string lyrics)
+    {
+        // Use USLT frame for MP3 files, fallback to generic Lyrics for other formats
+        if (file.MimeType == "taglib/mp3" && file.GetTag(TagTypes.Id3v2, true) is TagLib.Id3v2.Tag id3v2Tag)
+        {
+            // Remove existing USLT frames
+            foreach (var frame in id3v2Tag.GetFrames<UnsynchronisedLyricsFrame>().ToList())
+            {
+                id3v2Tag.RemoveFrame(frame);
+            }
+            
+            // Add new USLT frame
+            var usltFrame = new UnsynchronisedLyricsFrame(string.Empty, "eng")
+            {
+                Text = lyrics
+            };
+            id3v2Tag.AddFrame(usltFrame);
+        }
+        else
+        {
+            // Use generic Lyrics property for FLAC, OGG, etc.
+            file.Tag.Lyrics = lyrics;
+        }
     }
 }
