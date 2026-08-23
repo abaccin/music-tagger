@@ -24,14 +24,14 @@ public static class ExtractCoverCommand
 
             if (!File.Exists(fullPath))
             {
-                Console.WriteLine($"File not found: {path}");
+                ConsoleUI.WriteError($"File not found: {path}");
                 return 1;
             }
 
             var artData = tagService.GetEmbeddedArt(fullPath, out var mimeType);
             if (artData == null)
             {
-                Console.WriteLine("No embedded cover art found");
+                ConsoleUI.WriteWarning("No embedded cover art found");
                 return 1;
             }
 
@@ -46,7 +46,7 @@ public static class ExtractCoverCommand
                 $"cover{extension}");
 
             File.WriteAllBytes(outputPath, artData);
-            Console.WriteLine($"Extracted cover art to: {outputPath}");
+            ConsoleUI.WriteSuccess($"Extracted cover art to: {outputPath}");
             return 0;
         });
 

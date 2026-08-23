@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MusicTagger")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04a322ce80739718db74c550feb6d7aed6bc864f")]
 [assembly: System.Reflection.AssemblyProductAttribute("MusicTagger")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MusicTagger")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

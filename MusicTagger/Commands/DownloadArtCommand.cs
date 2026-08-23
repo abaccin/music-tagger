@@ -25,14 +25,14 @@ public static class DownloadArtCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
             var files = tagService.GetAudioFiles(fullPath).ToList();
             if (files.Count == 0)
             {
-                Console.WriteLine("No audio files found");
+                ConsoleUI.WriteError("No audio files found");
                 return 1;
             }
 
@@ -42,30 +42,30 @@ public static class DownloadArtCommand
 
             if (string.IsNullOrEmpty(releaseIdStr) || !Guid.TryParse(releaseIdStr, out var releaseId))
             {
-                Console.WriteLine("No MusicBrainz Release ID found in tags.");
-                Console.WriteLine("Run 'autotag' first or manually set the MusicBrainz Release ID.");
+                ConsoleUI.WriteWarning("No MusicBrainz Release ID found in tags.");
+                ConsoleUI.WriteInfo("Run 'autotag' first or manually set the MusicBrainz Release ID.");
 
                 // Try local art as fallback
                 var localArt = coverArtService.FindLocalCoverArt(fullPath);
                 if (localArt != null)
                 {
-                    Console.WriteLine("\nFound local cover art, using that instead...");
+                    ConsoleUI.WriteInfo("Found local cover art, using that instead...");
                     try
                     {
                         coverArtService.ProcessCoverArt(fullPath, localArt.Value.data, localArt.Value.mimeType);
-                        Console.WriteLine("Cover art embedded and saved!");
+                        ConsoleUI.WriteSuccess("Cover art embedded and saved!");
                         return 0;
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine($"Error: {ex.Message}");
+                        ConsoleUI.WriteError($"Error: {ex.Message}");
                         return 1;
                     }
                 }
                 return 1;
             }
 
-            Console.WriteLine($"Fetching cover art for release: {releaseId}");
+            ConsoleUI.WriteInfo($"Fetching cover art for release: {releaseId}");
 
             var caaService = new CoverArtArchiveService();
             var result = await caaService.GetFrontCoverAsync(releaseId, minSize);
@@ -82,22 +82,22 @@ public static class DownloadArtCommand
 
             if (result == null)
             {
-                Console.WriteLine("No cover art found on Cover Art Archive");
+                ConsoleUI.WriteWarning("No cover art found on Cover Art Archive");
 
                 // Try local art as fallback
                 var localArt = coverArtService.FindLocalCoverArt(fullPath);
                 if (localArt != null)
                 {
-                    Console.WriteLine("Using local cover art as fallback...");
+                    ConsoleUI.WriteInfo("Using local cover art as fallback...");
                     try
                     {
                         coverArtService.ProcessCoverArt(fullPath, localArt.Value.data, localArt.Value.mimeType);
-                        Console.WriteLine("Cover art embedded and saved!");
+                        ConsoleUI.WriteSuccess("Cover art embedded and saved!");
                         return 0;
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine($"Error: {ex.Message}");
+                        ConsoleUI.WriteError($"Error: {ex.Message}");
                         return 1;
                     }
                 }
@@ -105,17 +105,17 @@ public static class DownloadArtCommand
             }
 
             var (imageData, mimeType) = result.Value;
-            Console.WriteLine($"Downloaded cover art ({imageData.Length / 1024}KB)");
+            ConsoleUI.WriteInfo($"Downloaded cover art ({imageData.Length / 1024}KB)");
 
             if (!coverArtService.ValidateImageSize(imageData, out var width, out var height))
             {
-                Console.WriteLine($"Warning: Image size {width}x{height} is below minimum {minSize}x{minSize}");
+                ConsoleUI.WriteWarning($"Image size {width}x{height} is below minimum {minSize}x{minSize}");
 
                 // Try local art as fallback
                 var localArt = coverArtService.FindLocalCoverArt(fullPath);
                 if (localArt != null && coverArtService.ValidateImageSize(localArt.Value.data, out _, out _))
                 {
-                    Console.WriteLine("Using local cover art instead (larger size)...");
+                    ConsoleUI.WriteInfo("Using local cover art instead (larger size)...");
                     (imageData, mimeType) = localArt.Value;
                 }
             }
@@ -123,12 +123,12 @@ public static class DownloadArtCommand
             try
             {
                 coverArtService.ProcessCoverArt(fullPath, imageData, mimeType);
-                Console.WriteLine("Cover art embedded and saved to folder.jpg, cover.jpg, album.jpg");
+                ConsoleUI.WriteSuccess("Cover art embedded and saved to folder.jpg, cover.jpg, album.jpg");
                 return 0;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                ConsoleUI.WriteError($"Error: {ex.Message}");
                 return 1;
             }
         });

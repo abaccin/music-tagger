@@ -25,6 +25,14 @@ dotnet build
 MusicTagger <command> [options]
 ```
 
+### Global options
+
+These apply to any command and help keep terminal output clearer in interactive use:
+
+- `--verbose` - show more progress details
+- `--quiet` - hide informational output and only show critical messages
+- `--no-color` - disable ANSI color output for plain terminals
+
 ## Commands
 
 ### autotag

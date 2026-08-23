@@ -31,31 +31,32 @@ public static class SetTagCommand
             if (File.Exists(fullPath))
             {
                 tagService.SetTag(fullPath, tag, value);
-                Console.WriteLine($"Set {tag}=\"{value}\" on {Path.GetFileName(fullPath)}");
+                ConsoleUI.WriteSuccess($"Set {tag}=\"{value}\" on {Path.GetFileName(fullPath)}");
             }
             else if (Directory.Exists(fullPath))
             {
                 var files = tagService.GetAudioFiles(fullPath, recursive).ToList();
-                Console.WriteLine($"Setting {tag}=\"{value}\" on {files.Count} files");
+                ConsoleUI.WriteInfo($"Setting {tag}=\"{value}\" on {files.Count} files");
 
                 foreach (var file in files)
                 {
                     try
                     {
                         tagService.SetTag(file, tag, value);
-                        Console.WriteLine($"  {Path.GetFileName(file)}");
+                        ConsoleUI.WriteSuccess($"Updated {Path.GetFileName(file)}", 2);
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine($"  Error: {Path.GetFileName(file)} - {ex.Message}");
+                        ConsoleUI.WriteError($"Error: {Path.GetFileName(file)} - {ex.Message}", 2);
                     }
                 }
             }
             else
             {
-                Console.WriteLine($"Path not found: {path}");
+                ConsoleUI.WriteError($"Path not found: {path}");
                 return 1;
             }
+
             return 0;
         });
 
