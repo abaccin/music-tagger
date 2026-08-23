@@ -27,14 +27,14 @@ public static class AutoTagCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
             var files = tagService.GetAudioFiles(fullPath).ToList();
             if (files.Count == 0)
             {
-                Console.WriteLine("No audio files found");
+                ConsoleUI.WriteError("No audio files found");
                 return 1;
             }
 
@@ -48,18 +48,18 @@ public static class AutoTagCommand
                 albumName = Path.GetFileName(fullPath);
             }
 
-            Console.WriteLine($"Searching MusicBrainz for: \"{albumName}\" by \"{artistName}\"");
+            ConsoleUI.WriteInfo($"Searching MusicBrainz for: \"{albumName}\" by \"{artistName}\"");
 
             using var mbService = new MusicBrainzService();
             var results = await mbService.SearchReleaseAsync(albumName, artistName);
 
             if (results.Count == 0)
             {
-                Console.WriteLine("No matches found on MusicBrainz");
+                ConsoleUI.WriteWarning("No matches found on MusicBrainz");
                 return 1;
             }
 
-            Console.WriteLine($"\nFound {results.Count} potential matches:\n");
+            ConsoleUI.WriteInfo($"Found {results.Count} potential matches:");
 
             for (var i = 0; i < results.Count; i++)
             {
@@ -67,7 +67,7 @@ public static class AutoTagCommand
                 var release = result.Item;
                 var releaseArtist = release.ArtistCredit?.FirstOrDefault()?.Artist?.Name ?? "Unknown";
                 var score = result.Score;
-                Console.WriteLine($"  [{i + 1}] {release.Title} by {releaseArtist} ({release.Date?.Year}) - Score: {score}%");
+                ConsoleUI.WriteInfo($"[{i + 1}] {release.Title} by {releaseArtist} ({release.Date?.Year}) - Score: {score}%", 2);
             }
 
             if (interactive)
@@ -76,7 +76,7 @@ public static class AutoTagCommand
                 var input = Console.ReadLine();
                 if (!int.TryParse(input, out var selection) || selection < 1 || selection > results.Count)
                 {
-                    Console.WriteLine("Cancelled");
+                    ConsoleUI.WriteWarning("Cancelled");
                     return 0;
                 }
 
@@ -87,7 +87,7 @@ public static class AutoTagCommand
             {
                 // Auto-select best match
                 var bestMatch = results[0].Item;
-                Console.WriteLine($"\nAuto-selecting: {bestMatch.Title}");
+                ConsoleUI.WriteInfo($"Auto-selecting: {bestMatch.Title}");
                 await ApplyTagsFromRelease(mbService, tagService, bestMatch.Id, fullPath, files);
             }
             return 0;
@@ -103,25 +103,25 @@ public static class AutoTagCommand
         string folderPath,
         List<string> files)
     {
-        Console.WriteLine("\nFetching release details...");
+        ConsoleUI.WriteInfo("Fetching release details...");
 
         var release = await mbService.GetReleaseAsync(releaseId);
         if (release == null)
         {
-            Console.WriteLine("Failed to fetch release details");
+            ConsoleUI.WriteError("Failed to fetch release details");
             return;
         }
 
         var album = mbService.MapReleaseToAlbum(release, folderPath);
-        Console.WriteLine($"\nAlbum: {album.Name}");
-        Console.WriteLine($"Artist: {album.Artist}");
-        Console.WriteLine($"Year: {album.Year}");
-        Console.WriteLine($"MusicBrainz Release ID: {album.MusicBrainzReleaseId}");
+        ConsoleUI.WriteInfo($"Album: {album.Name}");
+        ConsoleUI.WriteInfo($"Artist: {album.Artist}");
+        ConsoleUI.WriteInfo($"Year: {album.Year}");
+        ConsoleUI.WriteInfo($"MusicBrainz Release ID: {album.MusicBrainzReleaseId}");
 
         // Sort files by name for track matching
         var sortedFiles = files.OrderBy(f => f).ToList();
 
-        Console.WriteLine($"\nApplying tags to {sortedFiles.Count} files...");
+        ConsoleUI.WriteInfo($"Applying tags to {sortedFiles.Count} files...");
 
         for (var i = 0; i < sortedFiles.Count; i++)
         {
@@ -139,14 +139,14 @@ public static class AutoTagCommand
                 track.MusicBrainzReleaseId = album.MusicBrainzReleaseId;
 
                 tagService.WriteTags(track);
-                Console.WriteLine($"  {trackNum:D2}. {track.Title}");
+                ConsoleUI.WriteSuccess($"{trackNum:D2}. {track.Title}", 2);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"  Error: {Path.GetFileName(file)} - {ex.Message}");
+                ConsoleUI.WriteError($"Error: {Path.GetFileName(file)} - {ex.Message}", 2);
             }
         }
 
-        Console.WriteLine("\nAuto-tagging complete!");
+        ConsoleUI.WriteSuccess("Auto-tagging complete!");
     }
 }

@@ -76,14 +76,14 @@ public static class FetchLyricsCommand
                 // Skip if already has lyrics and not forcing
                 if (track.HasLyrics && !force)
                 {
-                    Console.WriteLine($"  ⏭️  {fileName} (has lyrics, use --force to overwrite)");
+                    ConsoleUI.WriteSkip($"{fileName} (has lyrics, use --force to overwrite)", 2);
                     skipped++;
                     continue;
                 }
 
                 if (string.IsNullOrEmpty(track.Title) || string.IsNullOrEmpty(track.Artist))
                 {
-                    Console.WriteLine($"  ⚠️  {fileName} (missing title or artist tags)");
+                    ConsoleUI.WriteWarning($"{fileName} (missing title or artist tags)", 2);
                     notFound++;
                     continue;
                 }

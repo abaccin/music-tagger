@@ -28,7 +28,7 @@ public static class EmbedArtCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
@@ -40,7 +40,7 @@ public static class EmbedArtCommand
                 var imagePath = Path.GetFullPath(image);
                 if (!File.Exists(imagePath))
                 {
-                    Console.WriteLine($"Image not found: {image}");
+                    ConsoleUI.WriteError($"Image not found: {image}");
                     return 1;
                 }
 
@@ -54,31 +54,31 @@ public static class EmbedArtCommand
                 var found = coverArtService.FindLocalCoverArt(fullPath);
                 if (found == null)
                 {
-                    Console.WriteLine("No cover art found. Use --image to specify a file.");
+                    ConsoleUI.WriteError("No cover art found. Use --image to specify a file.");
                     return 1;
                 }
 
                 (imageData, mimeType) = found.Value;
-                Console.WriteLine("Found local cover art");
+                ConsoleUI.WriteInfo("Found local cover art");
             }
 
             if (!coverArtService.ValidateImageSize(imageData, out var width, out var height))
             {
-                Console.WriteLine($"Image size {width}x{height} is below minimum {minSize}x{minSize}");
+                ConsoleUI.WriteWarning($"Image size {width}x{height} is below minimum {minSize}x{minSize}");
                 return 1;
             }
 
-            Console.WriteLine($"Image size: {width}x{height}");
+            ConsoleUI.WriteInfo($"Image size: {width}x{height}");
 
             try
             {
                 coverArtService.ProcessCoverArt(fullPath, imageData, mimeType);
-                Console.WriteLine("Cover art embedded and saved to folder.jpg, cover.jpg, album.jpg");
+                ConsoleUI.WriteSuccess("Cover art embedded and saved to folder.jpg, cover.jpg, album.jpg");
                 return 0;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                ConsoleUI.WriteError($"Error: {ex.Message}");
                 return 1;
             }
         });

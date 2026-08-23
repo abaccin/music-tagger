@@ -25,17 +25,18 @@ public static class FlattenCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
             if (dryRun)
             {
-                Console.WriteLine("[DRY RUN - no changes will be made]");
+                ConsoleUI.WriteDryRunBanner();
             }
 
-            Console.WriteLine($"Flattening subfolders in: {fullPath}");
+            ConsoleUI.WriteInfo($"Flattening subfolders in: {fullPath}");
             fileOrganizer.FlattenArtistSubfolders(fullPath, dryRun);
+            ConsoleUI.WriteSuccess("Flatten operation complete.");
             return 0;
         });
 

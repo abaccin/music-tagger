@@ -27,25 +27,26 @@ public static class CleanupCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
             if (dryRun)
             {
-                Console.WriteLine("[DRY RUN - no changes will be made]");
+                ConsoleUI.WriteDryRunBanner();
             }
 
             var (fileCount, folderCount) = cleanupService.CountJunk(fullPath, recursive);
-            Console.WriteLine($"Found {fileCount} junk files and {folderCount} junk folders");
+            ConsoleUI.WriteInfo($"Found {fileCount} junk files and {folderCount} junk folders");
 
             if (fileCount == 0 && folderCount == 0)
             {
-                Console.WriteLine("Nothing to clean");
+                ConsoleUI.WriteWarning("Nothing to clean");
                 return 0;
             }
 
             cleanupService.CleanupFolder(fullPath, recursive, dryRun);
+            ConsoleUI.WriteSuccess("Cleanup complete.");
             return 0;
         });
 

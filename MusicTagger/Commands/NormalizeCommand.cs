@@ -25,17 +25,18 @@ public static class NormalizeCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
             if (dryRun)
             {
-                Console.WriteLine("[DRY RUN - no changes will be made]");
+                ConsoleUI.WriteDryRunBanner();
             }
 
-            Console.WriteLine($"Normalizing album structure: {fullPath}");
+            ConsoleUI.WriteInfo($"Normalizing album structure: {fullPath}");
             fileOrganizer.NormalizeAlbumStructure(fullPath, dryRun);
+            ConsoleUI.WriteSuccess("Normalization complete.");
             return 0;
         });
 

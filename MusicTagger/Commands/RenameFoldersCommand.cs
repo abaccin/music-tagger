@@ -25,16 +25,18 @@ public static class RenameFoldersCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
             if (dryRun)
             {
-                Console.WriteLine("[DRY RUN - no changes will be made]");
+                ConsoleUI.WriteDryRunBanner();
             }
 
+            ConsoleUI.WriteInfo($"Renaming album folder: {fullPath}");
             fileOrganizer.RenameAlbumFolder(fullPath, dryRun);
+            ConsoleUI.WriteSuccess("Album folder rename complete.");
             return 0;
         });
 

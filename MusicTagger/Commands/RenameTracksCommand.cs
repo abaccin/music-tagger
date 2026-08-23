@@ -25,16 +25,18 @@ public static class RenameTracksCommand
 
             if (!Directory.Exists(fullPath))
             {
-                Console.WriteLine($"Folder not found: {path}");
+                ConsoleUI.WriteError($"Folder not found: {path}");
                 return 1;
             }
 
             if (dryRun)
             {
-                Console.WriteLine("[DRY RUN - no changes will be made]");
+                ConsoleUI.WriteDryRunBanner();
             }
 
+            ConsoleUI.WriteInfo($"Renaming tracks in: {fullPath}");
             fileOrganizer.RenameTracksInFolder(fullPath, dryRun);
+            ConsoleUI.WriteSuccess("Track renaming complete.");
             return 0;
         });
 
